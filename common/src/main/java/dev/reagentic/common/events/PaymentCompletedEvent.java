@@ -4,10 +4,7 @@ import dev.reagentic.common.money.Money;
 
 import java.time.Instant;
 
-/**
- * Immutable audit event: a transfer succeeded. Consumed by ledger-service
- * (source -, dest +) and notification-service (receipt).
- */
+
 public record PaymentCompletedEvent(
         String eventType,
         String paymentId,

@@ -188,13 +188,13 @@ class AgentServiceTest {
         when(executor.execute(eq(plan), eq(List.of("transfer-1")), eq("tok"), eq("USER"))).thenReturn(
                 new Executor.ExecResult(List.of(new StepResult("transfer-1", true, payment, null)), List.of()));
 
-        // Phase 1: message -> server plans and persists an approval session.
+        
         AgentResponse first = service.chat(msg("transfer 25"), "tok", "USER", "demo@bank.dev");
         assertNotNull(first.approvalId());
         assertEquals(1, first.pendingSteps().size());
         assertTrue(first.reply().contains("Awaiting your approval"), first.reply());
 
-        // Phase 2: approval echo references the server-issued session only.
+        
         AgentResponse second = service.chat(
                 new ChatRequest(null, null, null, List.of("transfer-1"), null, first.approvalId()),
                 "tok", "USER", "demo@bank.dev");
@@ -210,17 +210,17 @@ class AgentServiceTest {
         when(executor.execute(eq(clientPlan), anyList(), eq("tok"), eq("USER"))).thenReturn(
                 new Executor.ExecResult(List.of(), List.of()));
 
-        // An approval echo without a server-issued approvalId is rejected outright.
+        
         assertThrows(ApprovalException.class, () -> service.chat(
                 new ChatRequest(null, null, null, List.of("transfer-1"), null, null),
                 "tok", "USER", "demo@bank.dev"));
 
-        // A client plan body without a message is rejected even when approved.
+        
         assertThrows(ApprovalException.class, () -> service.chat(
                 new ChatRequest(null, null, clientPlan.steps(), List.of("transfer-1"), null, null),
                 "tok", "USER", "demo@bank.dev"));
 
-        // Nothing was ever executed from client-supplied steps.
+        
         verify(executor, org.mockito.Mockito.never())
                 .execute(any(), anyList(), any(), any());
     }

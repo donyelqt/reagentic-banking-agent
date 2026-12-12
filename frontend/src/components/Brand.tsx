@@ -1,8 +1,8 @@
-// Reagentic brand mark.
-// The glyph is a deliberate evolution of Accenture's signature ">" — here a forward
-// double-chevron: a faint trailing "re-" echo chasing a bold cobalt->cyan "agentic"
-// chevron. It reads as Accenture's ">", encodes reinvention ("re"), and signals the
-// agent stepping forward. The looping advance = reinvention in motion.
+
+
+
+
+
 
 import { useId } from "react";
 

@@ -1,13 +1,13 @@
-# Reagentic Banking Agent — local compose (7 JVMs + Kafka + Postgres)
-# Builds each service from source via infra/Dockerfile (MODULE arg) and wires
-# them together. The frontend is NOT containerized (run on host, see README).
-#
-# Usage:
-#   cp infra/.env.example infra/.env   # edit JWT_SECRET
-#   docker compose up --build
-#
-# For <=16 GB hosts use the reduced-heap overlay:
-#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build
+
+
+
+
+
+
+
+
+
+
 
 services:
   postgres:
@@ -28,9 +28,9 @@ services:
 
   kafka:
     image: apache/kafka:3.7.1
-    # Local-demo only: the image runs as appuser(1000) but named volumes are
-    # root-owned, so the broker cannot format its log dir. Run as root so it
-    # can own /tmp/kafka-logs and persist topics across restarts.
+    
+    
+    
     user: '0:0'
     ports:
       - "9092:9092"
@@ -44,8 +44,8 @@ services:
       KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
       KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
-      # Single-broker KRaft: internal topics need RF=1 or they can never be
-      # created (defaults RF=3), permanently breaking consumer-group coordination.
+      
+      
       KAFKA_DEFAULT_REPLICATION_FACTOR: '1'
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: '1'
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: '1'

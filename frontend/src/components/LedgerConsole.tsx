@@ -58,7 +58,7 @@ export default function LedgerConsole() {
       try {
         const parsed = JSON.parse(err?.message ?? "")
         if (parsed?.message) msg = parsed.message
-      } catch { /* keep default */ }
+      } catch {  }
       setReconError(msg)
     } finally {
       setReconciling(false)

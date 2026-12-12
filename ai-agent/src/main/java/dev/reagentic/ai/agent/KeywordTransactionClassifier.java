@@ -8,11 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Deterministic, LLM-free transaction classifier. Mandatory safety net: the agent
- * always returns a category for every transaction even when no LLM is available,
- * mirroring the role {@link KeywordPlanner} plays for planning.
- */
+
 @Component
 public class KeywordTransactionClassifier implements TransactionClassifier {
 

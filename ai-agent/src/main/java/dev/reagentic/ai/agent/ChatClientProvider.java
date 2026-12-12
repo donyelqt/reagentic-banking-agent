@@ -9,12 +9,7 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-/**
- * Resolves the single active {@link ChatClient} for the configured {@code agent.provider}
- * (gemini or ollama), shared by every Gemini-backed feature ({@link LlmPlanner} planning,
- * {@link LlmTransactionClassifier} classification) so provider selection and the
- * "no client available" fallback behavior live in exactly one place.
- */
+
 @Component
 public class ChatClientProvider {
 
@@ -70,7 +65,7 @@ public class ChatClientProvider {
         }
     }
 
-    /** The active ChatClient for the configured provider, or null if none is wired. */
+    
     public ChatClient client() {
         return "gemini".equals(provider) ? geminiChatClient : ollamaChatClient;
     }
@@ -79,12 +74,12 @@ public class ChatClientProvider {
         return provider;
     }
 
-    /** Testing seam: true when the Gemini ChatClient was wired. */
+    
     boolean isGeminiConfigured() {
         return geminiChatClient != null;
     }
 
-    /** Testing seam: true when the Ollama ChatClient was wired. */
+    
     boolean isOllamaConfigured() {
         return ollamaChatClient != null;
     }

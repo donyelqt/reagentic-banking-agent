@@ -2,13 +2,11 @@ package dev.reagentic.common.events;
 
 import java.time.Instant;
 
-/**
- * Notification trigger consumed by notification-service (email/SMS stub).
- */
+
 public record NotificationEvent(
         String notificationId,
         String userId,
-        String channel,   // EMAIL | SMS
+        String channel,   
         String subject,
         String body,
         long timestamp) {

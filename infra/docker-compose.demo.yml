@@ -1,5 +1,5 @@
-# Reduced-heap overlay for <=16 GB hosts.
-# Apply with: docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build
+
+
 services:
   auth-service:
     environment:

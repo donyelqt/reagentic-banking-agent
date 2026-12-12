@@ -55,7 +55,7 @@ class JwtFilterTest {
     void signedServiceJwtGrantsServiceRole() throws Exception {
         MockHttpServletRequest request = debitRequest();
         request.addHeader("Authorization", "Bearer " + JwtUtil.issue(SECRET, "user1", "SERVICE", 60_000));
-        // Legacy headers are now ignored entirely - include them to prove it.
+        
         request.addHeader("X-Service-Token", "anything");
         request.addHeader("X-User-Subject", "attacker-chosen-user");
 

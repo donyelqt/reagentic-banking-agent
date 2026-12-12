@@ -14,25 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Primary planner: turns a natural-language request into a plan DAG via an LLM.
- * The provider is resolved by {@link ChatClientProvider} from {@code agent.provider}:
- * <ul>
- *   <li>{@code gemini} (default) - Spring AI Google GenAI starter
- *       ({@code spring.ai.google.genai.*}, key via {@code AGENT_GEMINI_API_KEY})</li>
- *   <li>{@code ollama} - Spring AI Ollama starter ({@code spring.ai.ollama.*})</li>
- * </ul>
- *
- * The LLM is the primary path, but the deterministic {@link KeywordPlanner} is
- * the MANDATORY safety net: any failure (model unreachable, missing api key,
- * unparseable JSON, an unknown/invalid tool, a malformed transfer) delegates
- * to it so the demo hero flows never hard-fail.
- *
- * Context management: {@link #plan(String, List)} accepts the prior conversation
- * turns and folds a bounded window of them into the prompt so the LLM can resolve
- * follow-ups like "do the same for savings". The window is capped at
- * {@link #HISTORY_WINDOW} lines to bound prompt size/cost as a chat grows.
- */
+
 @Component
 @Primary
 public class LlmPlanner implements Planner {
@@ -54,12 +36,12 @@ public class LlmPlanner implements Planner {
         this.chatClientProvider = chatClientProvider;
     }
 
-    /** Testing seam: true when the Gemini ChatClient was wired. */
+    
     boolean isGeminiConfigured() {
         return chatClientProvider.isGeminiConfigured();
     }
 
-    /** Testing seam: true when the Ollama ChatClient was wired. */
+    
     boolean isOllamaConfigured() {
         return chatClientProvider.isOllamaConfigured();
     }
@@ -95,7 +77,7 @@ public class LlmPlanner implements Planner {
                 .entity(PlanDto.class);
     }
 
-    /** Prepends a bounded window of prior turns as conversation context ahead of the current request. */
+    
     private String withHistory(String message, List<String> history) {
         if (history == null || history.isEmpty()) {
             return "User request: " + message;
@@ -119,7 +101,7 @@ public class LlmPlanner implements Planner {
         int i = 0;
         for (StepDto s : dto.steps()) {
             if (s == null || s.tool() == null || !TOOLS.contains(s.tool())) {
-                return null; // one invalid step invalidates the whole plan -> fall back
+                return null; 
             }
             Map<String, Object> args = s.args() == null ? new HashMap<>() : new HashMap<>(s.args());
             normalizeAccounts(args);
@@ -129,9 +111,9 @@ public class LlmPlanner implements Planner {
                 if (!args.containsKey("from") || !args.containsKey("to") || !args.containsKey("amount")) {
                     return null;
                 }
-                // Enforced invariant: money movement always waits for explicit approval,
-                // regardless of what the LLM returned. The approval gate is a backend
-                // guarantee, not a model suggestion.
+                
+                
+                
                 confirmationRequired = true;
                 if (idem == null || idem.isBlank()) {
                     idem = UUID.randomUUID().toString();

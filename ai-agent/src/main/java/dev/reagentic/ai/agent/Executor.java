@@ -37,10 +37,10 @@ public class Executor {
                 results.add(new StepResult(step.stepId(), false, null, gate));
                 continue;
             }
-            // Money-movement steps always require human approval, regardless of what a
-            // planner or client-supplied plan claims. Trust-boundary guard (Story 1,
-            // criterion 4): a transferFunds step can never execute without an explicit
-            // approval, even if confirmationRequired arrived as false.
+            
+            
+            
+            
             boolean needsApproval = step.confirmationRequired()
                     || "transferFunds".equals(step.tool());
             if (needsApproval && !approvedSet.contains(step.stepId())) {
@@ -137,7 +137,7 @@ public class Executor {
             Step d = byId.get(dep);
             if (d != null && !visited.contains(dep)) {
                 if (inProgress.contains(dep)) {
-                    continue; // cycle guard
+                    continue; 
                 }
                 visit(d, byId, visited, inProgress, ordered);
             }

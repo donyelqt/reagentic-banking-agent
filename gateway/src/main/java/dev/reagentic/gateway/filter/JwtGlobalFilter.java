@@ -23,8 +23,8 @@ public class JwtGlobalFilter implements GlobalFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        // Defense in depth: internal service-to-service headers are never
-        // accepted from external clients, regardless of the route.
+        
+        
         ServerHttpRequest cleaned = exchange.getRequest().mutate()
                 .headers(h -> {
                     h.remove("X-Service-Token");

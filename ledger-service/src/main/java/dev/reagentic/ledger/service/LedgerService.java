@@ -41,8 +41,8 @@ public class LedgerService {
             append(e.sourceAccountId(), e.paymentId(), "DEBIT", e.amount().negate());
             append(e.destinationAccountId(), e.paymentId(), "CREDIT", e.amount());
         } catch (DataIntegrityViolationException ex) {
-            // Redelivery racing another consumer: the unique (payment_id, type)
-            // index already holds this payment's legs, so this is a no-op.
+            
+            
             log.warn("Ledger duplicate delivery for payment {} ignored", e.paymentId());
         }
     }

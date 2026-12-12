@@ -7,13 +7,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Server-held approval sessions. When a plan contains steps that require
- * approval, the ai-agent persists the server-generated plan (with server-derived
- * arguments) keyed by an opaque id and returns that id to the client. An approval
- * echo is only honored if it references a stored session owned by the same caller;
- * the client can choose WHETHER to approve, never WHAT gets executed.
- */
+
 @Component
 public class PendingApprovalStore {
 

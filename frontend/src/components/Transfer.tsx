@@ -9,7 +9,7 @@ const AMOUNT_PATTERN = /^\d+(\.\d{1,2})?$/
 
 type Phase = 'idle' | 'planning' | 'approving' | 'executing'
 
-/* ---------- presentational helpers (bank-grade formatting) ---------- */
+
 
 function typeLabel(type: string): string {
   const t = (type || '').toLowerCase()
@@ -28,7 +28,7 @@ function typeWord(type: string): string | null {
   return null
 }
 
-/* ---------- account option row ---------- */
+
 
 function AccountOption({
   account,
@@ -88,7 +88,7 @@ function AccountOption({
   )
 }
 
-/* ---------- page ---------- */
+
 
 function initialSelection(accounts: AccountView[], email: string): { from: string; to: string } {
   const supported = accounts.filter((a) => isSupported(a.type))
@@ -241,9 +241,9 @@ export default function Transfer({ accounts, email, onDone }: { accounts: Accoun
       </p>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start mt-7">
-        {/* left: form */}
+        { }
         <form onSubmit={submit} className="card relative p-6 space-y-6 order-2 lg:order-1" aria-busy={busy}>
-          {/* From */}
+          { }
           <fieldset>
             <legend className="label mb-2">From account · money leaves here</legend>
             <div role="radiogroup" aria-label="Source account" className="grid gap-2">
@@ -264,7 +264,7 @@ export default function Transfer({ accounts, email, onDone }: { accounts: Accoun
             </div>
           </fieldset>
 
-          {/* swap */}
+          { }
           <div className="flex justify-center -my-1 relative z-10">
             <button
               type="button"
@@ -280,7 +280,7 @@ export default function Transfer({ accounts, email, onDone }: { accounts: Accoun
             </button>
           </div>
 
-          {/* To */}
+          { }
           <fieldset>
             <legend className="label mb-2">To account · money arrives here</legend>
             <div role="radiogroup" aria-label="Destination account" className="grid gap-2">
@@ -300,7 +300,7 @@ export default function Transfer({ accounts, email, onDone }: { accounts: Accoun
             </div>
           </fieldset>
 
-          {/* Amount */}
+          { }
           <div>
             <label htmlFor="transfer-amount" className="label">Amount (USD)</label>
             <div className="mt-2 flex items-center rounded-2xl border border-line focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--accent-soft)] bg-bg px-4 transition">
@@ -349,7 +349,7 @@ export default function Transfer({ accounts, email, onDone }: { accounts: Accoun
           </button>
         </form>
 
-        {/* right: summary + reassurance rail */}
+        { }
         <aside className="space-y-4 order-1 lg:order-2 lg:sticky lg:top-6" aria-live="polite">
           <div className="card p-5">
             <p className="label">You're sending</p>

@@ -18,11 +18,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Zero-internal-trust JWT filter: every request (except login/health) must carry
- * a valid token signed with the shared secret. The caller identity + role are
- * reconstructed and placed in the SecurityContext for downstream authorization.
- */
+
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 

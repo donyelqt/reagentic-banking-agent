@@ -6,16 +6,7 @@ import dev.reagentic.common.money.Money;
 
 import java.time.Instant;
 
-/**
- * Immutable audit event: a transfer failed. When debitApplied is true the debit
- * had already been applied (credit leg failed); the ledger records the debit.
- * When compensateApplied is also true the source was credited back, so the
- * ledger records the DEBIT_FAILED/COMPENSATE pair (net zero). When the
- * compensation itself failed, only the DEBIT_FAILED leg is recorded so the
- * ledger still matches the account, which remains debited. When debitApplied is
- * false the debit itself was rejected (e.g. insufficient funds) and nothing
- * moved, so the ledger records nothing.
- */
+
 public record PaymentFailedEvent(
         String eventType,
         String paymentId,
@@ -32,12 +23,7 @@ public record PaymentFailedEvent(
         if (timestamp == 0) timestamp = Instant.now().toEpochMilli();
     }
 
-    /**
-     * Legacy events predate compensateApplied; in that version debitApplied
-     * meant the debit had been applied AND compensated. Missing
-     * compensateApplied therefore defaults to debitApplied so in-flight events
-     * during a rolling upgrade keep their original meaning.
-     */
+    
     @JsonCreator
     public static PaymentFailedEvent from(
             @JsonProperty("eventType") String eventType,

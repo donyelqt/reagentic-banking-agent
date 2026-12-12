@@ -10,19 +10,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Primary transaction classifier: assigns each transaction a {@link SpendingCategory}
- * via a single batched Gemini call, prompt-engineered with the fixed category taxonomy,
- * few-shot examples, and a strict "one category per input, same order" JSON contract.
- *
- * The LLM is the primary path, but {@link KeywordTransactionClassifier} is the MANDATORY
- * safety net. Trust is verified per item: each response entry must carry a known category
- * AND a description matching the corresponding input, so a response that is reordered,
- * reworded, or partially malformed can never silently mislabel money. Items the LLM
- * drifted on are keyword-classified individually; only a response whose shape cannot be
- * trusted at all (missing/unparseable JSON, wrong item count) delegates the WHOLE batch,
- * mirroring the fallback contract {@link LlmPlanner} already guarantees for planning.
- */
+
 @Component
 @Primary
 public class LlmTransactionClassifier implements TransactionClassifier {
@@ -76,13 +64,7 @@ public class LlmTransactionClassifier implements TransactionClassifier {
                 .entity(ClassificationDto.class);
     }
 
-    /**
-     * Maps the LLM response onto the input 1:1. Returns null (triggering whole-batch
-     * fallback) only when the response shape is untrustworthy: missing JSON or a
-     * different item count. Per-item problems (unknown category, reordered or reworded
-     * description) fall back individually to the keyword classifier so one drifted
-     * entry can never corrupt the rest of the batch.
-     */
+    
     private List<ClassifiedTransaction> toClassified(ClassificationDto dto, List<TransactionInput> transactions) {
         if (dto == null || dto.items() == null || dto.items().size() != transactions.size()) {
             return null;
@@ -105,7 +87,7 @@ public class LlmTransactionClassifier implements TransactionClassifier {
         return Arrays.asList(result);
     }
 
-    /** A single response entry is trusted only if it names a known category AND echoes the input description. */
+    
     private ClassifiedTransaction toOne(ClassificationItemDto item, TransactionInput input) {
         if (item == null || item.category() == null || item.description() == null || input == null) {
             return null;

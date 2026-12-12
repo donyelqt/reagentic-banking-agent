@@ -9,11 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Map;
 
-/**
- * Hand-rolled JWT helper (JJWT). The SAME secret is used to sign (auth-service)
- * and verify (every other service + gateway). Zero internal trust: every
- * service re-verifies the caller's token on every request.
- */
+
 public final class JwtUtil {
 
     private JwtUtil() {
@@ -49,7 +45,7 @@ public final class JwtUtil {
                 .getPayload();
     }
 
-    /** Extracts the raw token from an Authorization header (handles "Bearer "). */
+    
     public static String bearer(String header) {
         if (header == null) return null;
         String h = header.trim();

@@ -2,12 +2,7 @@ package dev.reagentic.common;
 
 import dev.reagentic.common.money.Money;
 
-/**
- * Single source of seed truth for the demo user + their two accounts.
- * Used by auth (Flyway user seed), account (Flyway account seed), and ledger
- * (Flyway opening ledger entries) so the reconciliation invariant holds at t0
- * without any Kafka dependency.
- */
+
 public final class DemoConstants {
 
     private DemoConstants() {

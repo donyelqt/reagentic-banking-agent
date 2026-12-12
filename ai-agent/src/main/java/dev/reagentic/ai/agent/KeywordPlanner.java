@@ -11,13 +11,7 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Deterministic, LLM-free planner. Mandatory safety net: the agent always
- * produces a valid plan DAG even when no LLM is available, so the demo runs
- * with zero external dependencies. An LLM planner can later replace this as the
- * primary path (the plan's documented upgrade point) without changing workers
- * or the executor.
- */
+
 @Component
 public class KeywordPlanner implements Planner {
 
@@ -117,7 +111,7 @@ public class KeywordPlanner implements Planner {
         if (m.contains("checking")) {
             return DemoConstants.CHECKING_ACCOUNT_ID;
         }
-        // default to checking for ambiguous reads
+        
         return DemoConstants.CHECKING_ACCOUNT_ID;
     }
 

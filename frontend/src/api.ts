@@ -2,7 +2,7 @@ import type { AccountView, AgentResponse, ApiResponse, CategorySpend, ChatReques
 
 const API = import.meta.env.VITE_GATEWAY_URL || "";
 
-/** Error carrying the HTTP status and the API error code from the shared error envelope. */
+
 export class ApiRequestError extends Error {
   readonly status: number;
   readonly code: string;
@@ -32,7 +32,7 @@ async function req<T>(path: string, opts: RequestInit = {}, tokenOverride?: stri
       message = body?.message ?? body?.error ?? message;
       code = body?.code ?? code;
     } catch {
-      // non-JSON error body - keep the raw text
+      
     }
     throw new ApiRequestError(message, res.status, code);
   }
@@ -119,13 +119,7 @@ export const agentChat = (body: ChatRequest) =>
 
 const CLASSIFY_BATCH = 100;
 
-/**
- * Classifies ledger entries into a spending-by-category summary.
- * Only money out with a merchant description is spending: live transfers
- * (no description) and credits (income) are excluded. The classify endpoint
- * caps at 100 items per request, so the ledger is chunked and the category
- * summaries are merged client-side.
- */
+
 export async function classifySpending(entries: LedgerEntry[]): Promise<CategorySpend[]> {
   const items = entries
     .filter((e) => e.description && parseFloat(e.signedAmount) < 0)
@@ -152,13 +146,7 @@ export async function classifySpending(entries: LedgerEntry[]): Promise<Category
     .sort((a, b) => b.total - a.total);
 }
 
-/**
- * Classifies each spending entry of an account into its category.
- * The classify endpoint echoes classified transactions in request order
- * (deterministic keyword classifier is the no-key default), so batches are
- * joined positionally. If a batch ever fails to echo, the entry simply gets
- * no chip rather than crashing the page.
- */
+
 export async function classifyEntries(entries: LedgerEntry[]): Promise<Map<number, string>> {
   const spend = entries.filter((e) => e.description && parseFloat(e.signedAmount) < 0);
   const result = new Map<number, string>();

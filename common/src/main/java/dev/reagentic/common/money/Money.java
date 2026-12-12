@@ -8,20 +8,13 @@ import java.math.RoundingMode;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-/**
- * Exact-money value object. Money is ALWAYS BigDecimal scale 2, HALF_UP.
- * JSON wire format is a plain string (e.g. "1000.00"); values with more than
- * 2 decimal places or negative signs are rejected at the boundary.
- */
+
 public final class Money {
 
     public static final int SCALE = 2;
     public static final RoundingMode ROUNDING = RoundingMode.HALF_UP;
 
-    /** Plain non-negative decimal with at most 2 fractional digits. Rejects
-     * scientific notation ("1e2"), signs ("+5", "-5"), grouping ("1,000"),
-     * and anything with more than 2 decimal places. Matches the strict money
-     * grammar enforced at every API boundary. */
+    
     private static final Pattern PLAIN_DECIMAL = Pattern.compile("\\d+(\\.\\d{1,2})?");
 
     private final BigDecimal amount;

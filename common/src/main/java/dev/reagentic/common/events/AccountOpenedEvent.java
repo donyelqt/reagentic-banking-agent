@@ -4,9 +4,7 @@ import dev.reagentic.common.money.Money;
 
 import java.time.Instant;
 
-/**
- * Emitted when an account is opened. Seeds the ledger opening entry.
- */
+
 public record AccountOpenedEvent(
         String accountId,
         String userId,

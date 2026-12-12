@@ -79,7 +79,7 @@ export function useLedgers(accountIds: string[], enabled = true) {
   });
 }
 
-// helper to derive allActivity from ledgers
+
 export function useAllLedgers(accounts: AccountView[], enabled = true) {
   const ids = accounts.map((a) => a.accountId);
   const results = useLedgers(ids, enabled && ids.length > 0);

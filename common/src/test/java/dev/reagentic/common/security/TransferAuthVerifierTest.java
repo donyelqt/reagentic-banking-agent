@@ -49,8 +49,8 @@ class TransferAuthVerifierTest {
     @Test
     void expiredAuthorizationRejected() {
         String expired = TransferAuthVerifier.issue(SECRET, "user1", "txn-1");
-        // Force expiry by waiting past the TTL is impractical; instead verify that a
-        // token minted with a negative TTL (already expired) is rejected.
+        
+        
         String alreadyExpired = JwtUtil.issue(SECRET, "user1", TransferAuthVerifier.ROLE, -1_000,
                 java.util.Map.of(TransferAuthVerifier.TXN_CLAIM, "txn-1"));
         assertThrows(TransferForbiddenException.class,

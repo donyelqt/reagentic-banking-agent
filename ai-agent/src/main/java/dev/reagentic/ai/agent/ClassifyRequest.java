@@ -11,13 +11,7 @@ public record ClassifyRequest(List<TransactionInput> transactions) {
 
     private static final Pattern AMOUNT = Pattern.compile("[+-]?\\d+(\\.\\d{1,2})?");
 
-    /**
-     * Boundary validation for untrusted client input. Returns an error message
-     * describing the first problem found, or {@code null} when the request is
-     * acceptable. Rejecting malformed input at the edge keeps silent data
-     * corruption (e.g. a garbage amount quietly classifying as zero) out of the
-     * classification pipeline.
-     */
+    
     public static String validate(ClassifyRequest req) {
         if (req == null || req.transactions() == null) {
             return "transactions must not be null";

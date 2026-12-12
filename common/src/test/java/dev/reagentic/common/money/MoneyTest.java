@@ -47,9 +47,9 @@ class MoneyTest {
 
     @Test
     void ofBigDecimalNormalizesScientificInputToPlainString() {
-        // Internal callers pass BigDecimals; of(BigDecimal) goes through
-        // toPlainString so scientific notation is legal there and normalizes to
-        // the strict plain grammar enforced on the wire.
+        
+        
+        
         assertEquals("100.00", Money.of(new BigDecimal("1e2")).asString());
         assertEquals("0.50", Money.of(new BigDecimal("5e-1")).asString());
     }

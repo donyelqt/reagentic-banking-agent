@@ -46,13 +46,7 @@ public class PaymentService {
         this.objectMapper = objectMapper;
     }
 
-    /**
-     * Transfer saga: debit source -> credit destination -> write outbox.
-     * Idempotent per transfer key; each leg uses a DISTINCT idempotency key so a
-     * retry can never double-apply (debit and credit are never conflated).
-     * The transferAuth token is the server-enforced approval boundary: only the
-     * ai-agent can mint it, only for an approved transferFunds step.
-     */
+    
     @Transactional
     public Payment transfer(String userToken, String source, String dest, Money amount, String transferKey,
                             String transferAuth) {
@@ -97,14 +91,14 @@ public class PaymentService {
         try {
             callAccount("/api/accounts/internal/credit", dest, amount, creditKey, userToken);
         } catch (Exception e) {
-            // Compensate the already-applied debit by crediting the source back.
+            
             boolean compensated;
             try {
                 callAccount("/api/accounts/internal/credit", source, amount, compensateKey, userToken);
                 compensated = true;
             } catch (Exception ce) {
-                // Compensation failed: the source stays debited. Record the truth so
-                // the ledger reflects the debit instead of falsely netting to zero.
+                
+                
                 log.error("Compensation failed for payment {} (debit on {} stays applied): {}",
                         transferKey, source, ce.getMessage());
                 compensated = false;
@@ -155,9 +149,7 @@ public class PaymentService {
         }
     }
 
-    /** Extracts the clean message field from a backend error envelope instead of
-     * embedding the raw JSON (which nests quotes and escapes into user-visible
-     * errors) into the payment failure reason. */
+    
     private String extractError(String body) {
         if (body == null || body.isBlank()) {
             return "no response body";

@@ -4,18 +4,7 @@ import io.jsonwebtoken.Claims;
 
 import java.util.Map;
 
-/**
- * Approval boundary for money movement, shared by the ai-agent (mints) and
- * payment-service (verifies). A transfer may only execute when the caller
- * presents a short-lived, signed authorization token that the ai-agent mints
- * ONLY after an approved transferFunds step has passed the executor's approval
- * gate. Without it, a direct call to /api/payments/transfer is rejected —
- * approval is a server-enforced boundary, not a UI convention.
- *
- * The token is signed with the shared JWT secret (the same trust anchor every
- * service already verifies), scoped to the caller's subject and to the exact
- * transfer idempotency key, and expires in a minute.
- */
+
 public final class TransferAuthVerifier {
 
     public static final String ROLE = "TRANSFER";

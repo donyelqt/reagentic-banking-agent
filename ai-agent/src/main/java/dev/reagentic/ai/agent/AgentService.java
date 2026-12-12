@@ -18,14 +18,7 @@ public class AgentService {
         this.approvalStore = approvalStore;
     }
 
-    /**
-     * Approval is server-enforced: the plan is always produced server-side (from the
-     * caller's message), and if it contains steps that require approval the plan is
-     * persisted keyed by a server-issued approvalId. An approval echo may only
-     * reference a stored session owned by the same caller; the client decides WHETHER
-     * to approve a step, never WHAT gets executed. A client-supplied plan is never
-     * trusted for execution.
-     */
+    
     public AgentResponse chat(ChatRequest req, String token, String role, String subject) {
         Plan plan;
         List<String> approved = List.of();

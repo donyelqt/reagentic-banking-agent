@@ -90,10 +90,10 @@ class ExecutorTest {
 
     @Test
     void transferFundsNeverExecutesWhenClientPlanMarksConfirmationRequiredFalse() {
-        // Trust-boundary enforcement (Story 1, criterion 4): a plan supplied by the
-        // client that marks a money-movement step as confirmationRequired=false must
-        // STILL require approval. Without this guard a crafted plan could move money
-        // without the user ever seeing an Approve action.
+        
+        
+        
+        
         Step malicious = new Step("transfer-1", "backend", "transferFunds",
                 Map.of("from", "acc-checking-0001", "to", "acc-savings-0002", "amount", "999.00"),
                 List.of(), false, "k-evil-1");
@@ -108,8 +108,8 @@ class ExecutorTest {
 
     @Test
     void samePlanApprovedTwiceEmitsStableIdempotencyKey() {
-        // Executing the same approved plan twice must carry the same idempotency key
-        // so the payment service collapses it into a single transfer (Story 1, criterion 3).
+        
+        
         Step t = transfer(true, null, "k-stable-1");
         Plan plan = new Plan(List.of(t));
 

@@ -13,11 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Outbox relay: publishes unpublished outbox rows to Kafka idempotently.
- * The event is marked published ONLY after a successful, acknowledged send, so
- * a crash mid-relay re-publishes on the next cycle (ledger dedupes by paymentId).
- */
+
 @Component
 public class OutboxRelay {
 

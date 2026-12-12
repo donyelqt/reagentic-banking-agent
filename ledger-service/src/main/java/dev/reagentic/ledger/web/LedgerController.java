@@ -43,12 +43,7 @@ public class LedgerController {
         return ApiResponse.ok(toViews(repository.findByAccountIdOrderByCreatedAtAsc(accountId), from, to));
     }
 
-    /**
-     * The ledger is append-only and holds no ownership data, so ownership is
-     * delegated to account-service: the caller must be able to read the account
-     * through its ownership-scoped endpoint. A USER probing another customer's
-     * account id gets the same 404 as if the account did not exist.
-     */
+    
     private void verifyOwnership(String authHeader, String accountId) {
         try {
             accountClient.get()

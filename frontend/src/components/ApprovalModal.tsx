@@ -46,7 +46,6 @@ function formatStepDetails(args: Step['args'], accounts?: AccountView[]): StepDe
       return { route: labelFor(String(parsed.accountId), accounts) }
     }
   } catch {
-    // fall through to the generic label
   }
   return null
 }
